@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="title">Login Berhasil | SMK Diponegoro Majenang</title>
+    <link rel="icon" href="img/favicon.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    $(if refresh-timeout)
+    <script>
+        setTimeout(function(){
+            location.href = './status';
+        }, 4000);
+    </script>
+    $(endif)
+
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #022c22; margin: 0; padding: 0; }
+        
+        @media (min-width: 768px) {
+            body { overflow: hidden; height: 100vh; }
+        }
+
+        .bg-gedung {
+            background: linear-gradient(rgba(6, 78, 59, 0.8), rgba(2, 44, 34, 0.95)), 
+                        url('img/gedung.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.22); 
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-status {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+
+        .mobile-center-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: #34d399;
+            animation: progress 4s linear forwards;
+        }
+        @keyframes progress { 0% { width: 0%; } 100% { width: 100%; } }
+    </style>
+</head>
+<body class="bg-gedung">
+
+    <div class="mobile-center-container p-4 md:p-6">
+        <div class="w-full max-w-5xl mx-auto z-10">
+            <div class="md:hidden flex justify-center mb-4 floating">
+                <div class="p-3 bg-white rounded-2xl shadow-xl">
+                    <img src="img/logo_smk.png" alt="Logo SMK" class="w-14 h-auto">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+                
+                <div class="md:col-span-7 text-white space-y-4 md:space-y-6 text-center md:text-left">
+                    <div class="hidden md:inline-block p-3 bg-white rounded-2xl shadow-xl floating">
+                        <img src="img/logo_smk.png" alt="Logo SMK" class="w-16 h-auto">
+                    </div>
+                    
+                    <div class="space-y-1 md:space-y-3">
+                        <h3 class="text-emerald-400 font-bold tracking-[0.2em] text-[10px] uppercase opacity-90">Otentikasi Berhasil</h3>
+                        <h1 class="text-3xl md:text-6xl font-extrabold leading-tight tracking-tighter">
+                            SMK <br class="hidden md:block"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 to-green-400 uppercase">Diponegoro</span> <br class="hidden md:block"> MAJENANG
+                        </h1>
+                        <p class="hidden md:block text-sm text-emerald-50 max-w-xs leading-relaxed opacity-80">
+                            Selamat Datang! Akun Anda telah terverifikasi. Nikmati layanan internet Smart Campus Network.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 w-full max-w-[420px] mx-auto text-center">
+                    <div class="glass-card p-8 md:p-10 rounded-[2rem] md:rounded-[3rem]">
+                        <div class="mb-6">
+                            <div class="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-400/30 mx-auto mb-4 floating">
+                                <i class="fas fa-check-circle text-4xl text-emerald-400"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-white tracking-tight">Login Berhasil</h2>
+                            <p class="text-emerald-100/70 text-[11px] font-medium uppercase mt-2">
+                                Welcome, $(if login-by == 'trial')Trial User$(else)$(username)$(endif)
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <p class="text-white/60 text-[10px] leading-relaxed">
+                                Anda telah terhubung ke jaringan <br> <b id="dname" class="text-emerald-300"></b>
+                            </p>
+                            
+                            <div class="loader-bar">
+                                <div class="loader-progress"></div>
+                            </div>
+                            <p class="text-[9px] text-white/30 uppercase tracking-[0.2em]">Mengalihkan ke halaman status...</p>
+
+                            <button onclick="window.location='./status'" class="w-full btn-status text-white font-bold py-4 rounded-xl transition-all transform active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest mt-4">
+                                <span>Cek Status Sekarang</span>
+                                <i class="fas fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/10">
+                            <p class="text-[8px] text-white/20 uppercase tracking-[0.2em] font-bold mb-2">
+                                &copy; 2026 SMK Diponegoro Majenang
+                            </p>
+                            <p class="text-[10px] text-white/40 font-medium">
+                                Created by 
+                                <a href="#" class="ml-1 inline-flex items-center">
+                                    <span class="italic text-white font-light">Nabas</span><span class="font-black text-emerald-400">tala</span>
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        document.getElementById('title').innerHTML = window.location.hostname + " > Success";   
+        document.getElementById('dname').innerHTML = window.location.hostname;  
+    </script>
+</body>
+</html>

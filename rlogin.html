@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+$(if http-status == 302)Hotspot login required$(endif)
+$(if http-header == "Location")$(link-redirect)$(endif)
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <meta http-equiv="refresh" content="0; url=$(link-redirect)">
+    <style>
+        body { background-color: #022c22; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: sans-serif; }
+        .text { color: white; opacity: 0.3; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-top: 20px; }
+        .nabastala { color: white; opacity: 0.1; font-size: 8px; position: fixed; bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="text">Redirecting...</div>
+    <div class="nabastala">Nabastala</div>
+</body>
+</html>
